@@ -1,0 +1,24 @@
+{
+  "name": "order-cancellation-review",
+  "version": "1.0.0",
+  "description": "Code review and executable test harness for a submitted order cancellation feature",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "playwright test --project=developer --project=review",
+    "test:developer": "playwright test --project=developer",
+    "test:regression": "playwright test --project=review --grep-invert @defect",
+    "test:defects": "playwright test --project=review --grep @defect",
+    "test:developer-strength": "playwright test --project=broken-*",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
