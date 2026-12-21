@@ -1,0 +1,36 @@
+test('customer can cancel an order', async () => {
+  const order = await createTestOrder();
+
+  const result = await cancelOrder(
+    order.id,
+    order.customerId
+  );
+
+  expect(result.status).toBe(200);
+});
+
+test('shipped order cannot be cancelled', async () => {
+  const order = await createTestOrder({
+    status: 'shipped'
+  });
+
+  const result = await cancelOrder(
+    order.id,
+    order.customerId
+  );
+
+  expect(result.status).toBe(400);
+});
+
+test('repeated cancellation succeeds', async () => {
+  const order = await createTestOrder();
+
+  await cancelOrder(order.id, order.customerId);
+
+  const result = await cancelOrder(
+    order.id,
+    order.customerId
+  );
+
+  expect(result.status).toBe(200);
+});
